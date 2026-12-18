@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronRight, ListOrdered } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronRight, Download, ListOrdered } from "lucide-react";
 import { AuroraBackground } from "@/components/shared/aurora-background";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { AccountDeletionForm } from "@/components/sections/account-deletion-form";
@@ -53,6 +53,7 @@ export function LegalDocument({
   const Icon = solution.icon;
   const solutionHref = `/solutions/${solution.slug}`;
   const related = pages.filter((p) => p.slug !== docSlug);
+  const pdf = solution.documents?.find((d) => d.page === docSlug);
 
   return (
     <>
@@ -128,6 +129,17 @@ export function LegalDocument({
               <ListOrdered className="size-3.5 text-[#38bdf8]" />
               {sections.length} sections
             </span>
+            {pdf && (
+              <a
+                href={encodeURI(pdf.url)}
+                download
+                data-cursor-hover
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-[#93a3c4] transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <Download className="size-3.5 text-[#38bdf8]" />
+                Download PDF
+              </a>
+            )}
           </motion.div>
 
           {pages.length > 1 && (

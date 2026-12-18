@@ -4,7 +4,17 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Download, Eye, FileText, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Eye,
+  FileText,
+  X,
+} from "lucide-react";
 import { AuroraBackground } from "@/components/shared/aurora-background";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GooglePlayBadge } from "@/components/ui/google-play-badge";
@@ -161,11 +171,23 @@ export function SolutionDetail({ slug }: { slug: string }) {
                       <div>
                         <h3 className="text-xl font-semibold text-white">{doc.label}</h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#93a3c4]">
-                          Read or download the official {doc.label.toLowerCase()} for {solution.title}.
+                          {doc.page
+                            ? `Read online, view or download the official ${doc.label.toLowerCase()} for ${solution.title}.`
+                            : `Read or download the official ${doc.label.toLowerCase()} for ${solution.title}.`}
                         </p>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
+                      {doc.page && (
+                        <Link
+                          href={`/solutions/${solution.slug}/${doc.page}`}
+                          data-cursor-hover
+                          className="group inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/10 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#38bdf8]/20"
+                        >
+                          Open page
+                          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
+                      )}
                       <a
                         href={encodeURI(doc.url)}
                         target="_blank"
@@ -194,7 +216,7 @@ export function SolutionDetail({ slug }: { slug: string }) {
         </section>
       )}
 
-      {solution.legalPages && solution.legalPages.length > 0 && (
+      {solution.legalPages && solution.legalPages.length > 0 && !solution.documents?.length && (
         <section className="relative bg-[#020617] pb-20">
           <div className="container-px mx-auto max-w-7xl">
             <SectionHeading eyebrow="Documentation" title="Policies & agreements" className="mb-10" />

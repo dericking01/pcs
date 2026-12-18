@@ -35,7 +35,8 @@ export interface Solution {
   playStoreUrl?: string;
   screenshots?: string[];
   logoImage?: string;
-  documents?: { label: string; url: string }[];
+  /** `page` is the slug of a matching entry in `legalPages`, rendered as a web page. */
+  documents?: { label: string; url: string; page?: string }[];
   accountDeletion?: boolean;
   legalPages?: LegalPage[];
 }
@@ -98,7 +99,7 @@ export const SOLUTIONS: Solution[] = [
     title: "Nominate",
     tag: "Software Product",
     description:
-      "A digital nomination and recognition platform that simplifies candidate nominations, approvals, evaluations, and selection — supporting awards, scholarships, leadership programs, and recognition initiatives.",
+      "Showcase your art and videos, compete for votes, discover new talent and support your favorite creators. Join a vibrant creative community and help crown the winner each round!",
     icon: Trophy,
     accent: "from-yellow-500/20 to-amber-500/10 text-yellow-300",
     keyFeatures: [
@@ -117,9 +118,44 @@ export const SOLUTIONS: Solution[] = [
     ],
     logoImage: "/products/nominate.jpeg",
     documents: [
-      { label: "Terms & Conditions", url: "/docs/Nominate App Terms and Condition.pdf" },
-      { label: "Privacy Policy", url: "/docs/Privacy Policy for the Nominate App.pdf" },
-      { label: "Account Deletion", url: "/docs/Account_Deletion_Nominate_by_Pannecia_Apps.pdf" },
+      {
+        label: "Terms & Conditions",
+        url: "/docs/Nominate App Terms and Condition.pdf",
+        page: "terms-and-conditions",
+      },
+      {
+        label: "Privacy Policy",
+        url: "/docs/Privacy Policy for the Nominate App.pdf",
+        page: "privacy-policy",
+      },
+      {
+        label: "Account Deletion",
+        url: "/docs/Account_Deletion_Nominate_by_Pannecia_Apps.pdf",
+        page: "account-deletion",
+      },
+    ],
+    legalPages: [
+      {
+        slug: "terms-and-conditions",
+        label: "Terms & Conditions",
+        description:
+          "The rules for using the Nominate app — accounts, content, nominations, voting, awards, and intellectual property.",
+        icon: FileText,
+      },
+      {
+        slug: "privacy-policy",
+        label: "Privacy Policy",
+        description:
+          "What data Nominate collects, how it is used, shared and protected, and the choices you have.",
+        icon: ShieldCheck,
+      },
+      {
+        slug: "account-deletion",
+        label: "Account Deletion",
+        description:
+          "How to delete your Nominate account, what data is removed or retained, and how long it takes.",
+        icon: UserX,
+      },
     ],
     accountDeletion: true,
   },
